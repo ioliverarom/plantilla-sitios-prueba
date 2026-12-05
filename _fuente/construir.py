@@ -601,7 +601,7 @@ ErrorDocument 404 /404.html
 Options -Indexes
 
 # Bloquear archivos internos del repositorio y del generador
-RedirectMatch 404 ^/(\\.git|_fuente|README\\.md|\\.gitignore)(/|$)
+RedirectMatch 404 ^/(\\.git|_fuente|_agente|README\\.md|\\.gitignore)(/|$)
 
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -706,6 +706,11 @@ def construir():
     escribir("llms.txt", llms(s), g)
     escribir(".htaccess", htaccess(s), g)
     escribir("enviar.php", php_enviar(s), g)
+
+    if s.get("agente"):
+        sys.path.insert(0, FUENTE)
+        import agente
+        agente.generar(s, RAIZ, g)
 
     with open(MANIFIESTO, "w", encoding="utf-8") as f:
         json.dump(g, f, ensure_ascii=False, indent=1)

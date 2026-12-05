@@ -16,7 +16,8 @@ Sitio estático generado a partir de un solo archivo de datos. Pensado para que 
 - **Aviso de privacidad** y **términos** (modelos base para revisar).
 - **SEO técnico:** título, descripción, canonical, Open Graph, JSON-LD (negocio, producto o servicio, FAQ, migas), `sitemap.xml`, `robots.txt` (con opción de permitir rastreadores de IA), `llms.txt`.
 - **Analítica:** Google Analytics 4 solo si se configura `ga4_id`, con banner de cookies y eventos de clic en WhatsApp y envío de formulario.
-- **`.htaccess`:** página 404, caché y bloqueo de archivos internos (`_fuente`, `.git`).
+- **`.htaccess`:** página 404, caché y bloqueo de archivos internos (`_fuente`, `_agente`, `.git`).
+- **Manual del agente de IA** en `_agente/` (no se publica): instrucciones, información del negocio, preguntas frecuentes y catálogo (Word y CSV) listos para cargar en el agente de IA de WhatsApp Business, con una guía paso a paso (`LEEME.md`). Se configura en la sección `agente` de `sitio.json`.
 
 ## Reglas
 

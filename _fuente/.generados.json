@@ -15,5 +15,11 @@
  "sitemap.xml",
  "llms.txt",
  ".htaccess",
- "enviar.php"
+ "enviar.php",
+ "_agente/LEEME.md",
+ "_agente/1-instrucciones.txt",
+ "_agente/2-informacion-del-negocio.txt",
+ "_agente/3-preguntas-frecuentes.txt",
+ "_agente/4-catalogo.csv",
+ "_agente/4-catalogo.docx"
 ]
