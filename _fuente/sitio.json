@@ -1,0 +1,168 @@
+{
+  "configuracion": {
+    "dominio": "https://orderly-gray-grouse-60.hostingersite.com",
+    "idioma": "es-MX",
+    "indexable": false,
+    "ga4_id": "",
+    "correo_formulario": "",
+    "es_ejemplo": true
+  },
+  "negocio": {
+    "nombre": "Barro y Fuego",
+    "tipo_schema": "Store",
+    "lema": "Cerámica artesanal hecha en Puebla",
+    "descripcion": "Taller de cerámica artesanal en Puebla: piezas de talavera contemporánea para tu mesa y talleres de torno para principiantes.",
+    "logo": "",
+    "whatsapp": "522220000000",
+    "telefono": "+52 222 000 0000",
+    "correo": "hola@ejemplo.com",
+    "direccion": {
+      "calle": "Calle de ejemplo 123, Centro",
+      "ciudad": "Puebla",
+      "estado": "Puebla",
+      "cp": "72000",
+      "pais": "MX"
+    },
+    "zona_servicio": "Puebla y envíos a todo México",
+    "horario": [
+      {"dias": "Lunes a viernes", "horas": "10:00 a 18:00", "schema": "Mo-Fr 10:00-18:00"},
+      {"dias": "Sábado", "horas": "10:00 a 14:00", "schema": "Sa 10:00-14:00"}
+    ],
+    "redes": {
+      "instagram": "",
+      "facebook": "",
+      "tiktok": ""
+    }
+  },
+  "marca": {
+    "color_primario": "#B4532A",
+    "color_secundario": "#1F4E5F",
+    "color_fondo": "#FBF7F2",
+    "color_texto": "#2B2420",
+    "fuente_titulos": "Georgia, 'Times New Roman', serif",
+    "fuente_texto": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  },
+  "seo": {
+    "titulo_inicio": "Cerámica artesanal en Puebla y talleres de torno | Barro y Fuego",
+    "descripcion_inicio": "Vajillas y piezas de cerámica artesanal hechas a mano en Puebla, con envíos a todo México. También talleres de torno para principiantes. Cotiza por WhatsApp.",
+    "palabras_clave": ["cerámica artesanal Puebla", "vajilla artesanal", "taller de torno Puebla", "clases de cerámica para principiantes"]
+  },
+  "inicio": {
+    "gancho": {
+      "titulo": "Piezas hechas a mano que convierten cada comida en un momento especial",
+      "subtitulo": "Cerámica artesanal poblana para tu mesa, y talleres para que crees la tuya.",
+      "cta": "Cotiza por WhatsApp",
+      "imagen": "",
+      "imagen_alt": "Vajilla de cerámica artesanal sobre una mesa de madera"
+    },
+    "problema": {
+      "titulo": "¿Tu mesa se siente igual a la de todos?",
+      "texto": "Las vajillas de tienda departamental son prácticas, pero no cuentan ninguna historia. Cuando recibes invitados o regalas algo, quieres que se note el cuidado.",
+      "frase_emocion": "Quieres algo con alma, no otro plato más."
+    },
+    "tormenta": {
+      "titulo": "Sabemos lo que se siente",
+      "dolores": [
+        "Buscas un regalo especial y todo lo que encuentras es genérico.",
+        "Te encanta la talavera, pero los diseños tradicionales no van con tu casa.",
+        "Compraste artesanía en línea y llegó rota o distinta a la foto.",
+        "Siempre quisiste aprender cerámica, pero no sabes por dónde empezar."
+      ]
+    },
+    "arcoiris": {
+      "titulo": "Con Barro y Fuego…",
+      "beneficios": [
+        {"titulo": "Piezas únicas", "texto": "Cada pieza se modela y pinta a mano; no hay dos iguales."},
+        {"titulo": "Diseño contemporáneo", "texto": "La tradición poblana con colores y formas que combinan con tu casa."},
+        {"titulo": "Envío seguro", "texto": "Empaque reforzado y reposición si algo llega dañado."},
+        {"titulo": "Aprendes desde cero", "texto": "Talleres en grupos pequeños, con todo el material incluido."}
+      ],
+      "imagen": "",
+      "imagen_alt": "Manos modelando barro en el torno"
+    },
+    "quien": {
+      "titulo": "Hola, somos Barro y Fuego",
+      "texto": "Somos un taller familiar de Puebla. Ayudamos a personas que valoran lo hecho a mano a tener piezas con historia en su mesa, y a quienes sueñan con crear con sus manos a dar el primer paso.",
+      "credenciales": [],
+      "cifras": [],
+      "imagen": "",
+      "imagen_alt": "Equipo del taller Barro y Fuego"
+    },
+    "oferta": {
+      "titulo": "Cómo comprar",
+      "texto": "Elige tus piezas o tu taller, escríbenos por WhatsApp o llena el formulario y te enviamos tu cotización con envío incluido.",
+      "garantia": "Si una pieza llega dañada, te la reponemos sin costo."
+    },
+    "testimonios": [],
+    "faq": [
+      {"pregunta": "¿Hacen envíos a todo México?", "respuesta": "Sí. Enviamos a toda la República con empaque reforzado. El costo depende del destino y se incluye en tu cotización."},
+      {"pregunta": "¿Las piezas se pueden usar en microondas y lavavajillas?", "respuesta": "Sí. Usamos esmaltes libres de plomo, aptos para microondas y lavavajillas."},
+      {"pregunta": "¿Necesito experiencia para el taller de torno?", "respuesta": "No. El taller está pensado para principiantes e incluye todo el material."},
+      {"pregunta": "¿Hacen pedidos personalizados?", "respuesta": "Sí. Escríbenos con tu idea y te cotizamos diseño, cantidad y tiempo de entrega."}
+    ],
+    "cierre": {
+      "titulo": "Pasa de una mesa más a una mesa que cuenta tu historia",
+      "texto": "Escríbenos hoy y recibe tu cotización en menos de 24 horas hábiles.",
+      "cta": "Quiero mi cotización"
+    }
+  },
+  "catalogo": [
+    {
+      "tipo": "producto",
+      "slug": "vajilla-artesanal",
+      "nombre": "Vajilla artesanal para 4 personas",
+      "resumen": "16 piezas modeladas y pintadas a mano: platos, tazones y tazas.",
+      "descripcion": "Una vajilla completa para cuatro personas, hecha en nuestro taller de Puebla. Cada pieza se modela, esmalta y hornea a mano, con diseños inspirados en la talavera y colores contemporáneos.",
+      "para_quien": "Para quien quiere estrenar casa, renovar su mesa o hacer un regalo memorable.",
+      "incluye": ["4 platos trinches", "4 platos hondos", "4 tazones", "4 tazas"],
+      "variantes": ["Azul cobalto", "Terracota", "Verde salvia"],
+      "precio": 3200,
+      "precio_desde": true,
+      "moneda": "MXN",
+      "entrega": "Elaboración de 2 a 3 semanas. Envío a todo México.",
+      "imagen": "",
+      "imagen_alt": "Vajilla artesanal de 16 piezas en tono terracota"
+    },
+    {
+      "tipo": "producto",
+      "slug": "tazas-artesanales",
+      "nombre": "Tazas artesanales",
+      "resumen": "Tazas de 350 ml, perfectas para café o regalo.",
+      "descripcion": "Tazas de cerámica de alta temperatura, cómodas de sostener y con esmalte libre de plomo. Se venden por pieza o en juegos de dos.",
+      "para_quien": "Para amantes del café y para regalos corporativos.",
+      "incluye": ["Taza de 350 ml", "Empaque para regalo"],
+      "variantes": ["Azul cobalto", "Terracota", "Verde salvia", "Blanco hueso"],
+      "precio": 280,
+      "precio_desde": false,
+      "moneda": "MXN",
+      "entrega": "Disponibles en existencia. Envío a todo México.",
+      "imagen": "",
+      "imagen_alt": "Taza artesanal color verde salvia"
+    },
+    {
+      "tipo": "servicio",
+      "slug": "taller-de-torno",
+      "nombre": "Taller de torno para principiantes",
+      "resumen": "4 sesiones de 2 horas para crear tus primeras piezas.",
+      "descripcion": "Aprende a centrar el barro, levantar paredes y dar forma a tus primeras piezas en el torno. Grupos de máximo 6 personas, con material y horneado incluidos.",
+      "para_quien": "Para adultos sin experiencia que quieren una actividad creativa y relajante.",
+      "incluye": ["4 sesiones de 2 horas", "Barro y herramientas", "Esmaltado y horneado de tus piezas"],
+      "variantes": [],
+      "precio": 2400,
+      "precio_desde": false,
+      "moneda": "MXN",
+      "entrega": "Presencial en nuestro taller de Puebla. Grupos entre semana y sábados.",
+      "imagen": "",
+      "imagen_alt": "Alumna trabajando en el torno de cerámica"
+    }
+  ],
+  "legal": {
+    "responsable": "[Nombre completo o razón social del responsable]",
+    "domicilio": "[Domicilio para oír y recibir notificaciones]",
+    "correo_privacidad": "[correo para temas de privacidad]",
+    "datos_recabados": ["Nombre", "Correo electrónico", "Número de teléfono o WhatsApp", "Mensaje o detalle de tu solicitud"],
+    "finalidades_principales": ["Responder tu solicitud de información o cotización", "Dar seguimiento a tu pedido o inscripción"],
+    "finalidades_secundarias": ["Enviarte promociones o novedades, solo si lo autorizas"],
+    "fecha_actualizacion": "5 de diciembre de 2026"
+  }
+}

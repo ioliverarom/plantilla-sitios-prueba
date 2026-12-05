@@ -1,0 +1,19 @@
+[
+ "index.html",
+ "productos/vajilla-artesanal/index.html",
+ "productos/tazas-artesanales/index.html",
+ "servicios/taller-de-torno/index.html",
+ "contacto/index.html",
+ "aviso-de-privacidad/index.html",
+ "terminos/index.html",
+ "gracias/index.html",
+ "404.html",
+ "assets/css/estilos.css",
+ "assets/js/sitio.js",
+ "assets/img/favicon.svg",
+ "robots.txt",
+ "sitemap.xml",
+ "llms.txt",
+ ".htaccess",
+ "enviar.php"
+]

@@ -1,2 +1,3 @@
+# Sitio aún no publicado oficialmente: no indexar
 User-agent: *
 Disallow: /
