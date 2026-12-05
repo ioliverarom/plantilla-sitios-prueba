@@ -414,8 +414,19 @@ def contacto(s):
     opciones = "".join(f'<option>{e(x["nombre"])}</option>' for x in s["catalogo"])
     d = n.get("direccion") or {}
     direccion = ", ".join(x for x in [d.get("calle"), d.get("ciudad"), d.get("estado"), d.get("cp")] if x)
+    # Método de envío: Web3Forms si hay clave (recomendado), si no, PHP del servidor
+    clave_w3f = c.get("web3forms_clave", "")
+    if clave_w3f:
+        accion = "https://api.web3forms.com/submit"
+        ocultos = (f'<input type="hidden" name="access_key" value="{e(clave_w3f)}">'
+                   f'<input type="hidden" name="subject" value="Nueva solicitud desde el sitio de {e(n["nombre"])}">'
+                   f'<input type="hidden" name="from_name" value="{e(n["nombre"])}">'
+                   f'<input type="hidden" name="redirect" value="{e(url_abs(s, "/gracias/"))}">'
+                   '<input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off">')
+    else:
+        accion, ocultos = "/enviar.php", ""
     formulario = f"""
-<form class="formulario" action="/enviar.php" method="post">
+<form class="formulario" action="{accion}" method="post">{ocultos}
   <label>Nombre<input name="nombre" required autocomplete="name"></label>
   <label>Correo electrónico<input type="email" name="correo" required autocomplete="email"></label>
   <label>Teléfono o WhatsApp<input type="tel" name="telefono" autocomplete="tel"></label>
@@ -427,7 +438,7 @@ def contacto(s):
   <label class="casilla"><input type="checkbox" name="acepto" value="si" required>
     He leído el <a href="/aviso-de-privacidad/" target="_blank">aviso de privacidad</a> y acepto el uso de mis datos para responder mi solicitud.</label>
   <button class="boton" type="submit">Enviar solicitud</button>
-</form>""" if c.get("correo_formulario") else (
+</form>""" if (clave_w3f or c.get("correo_formulario")) else (
         '<div class="pendiente-caja"><strong>Formulario pendiente de activar.</strong> Falta configurar el correo '
         'que recibirá los mensajes. Mientras tanto, escríbenos por WhatsApp.</div>')
     cuerpo = f"""
