@@ -1,6 +1,6 @@
 <?php
 // Generado por la plantilla. Envía el formulario de contacto por correo.
-$destino = "";
+$destino = "ioliverarom@gmail.com";
 $negocio = "Barro y Fuego";
 $remitente = 'no-responder@orderly-gray-grouse-60.hostingersite.com';
 
