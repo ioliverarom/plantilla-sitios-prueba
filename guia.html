@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu sitio web con IA · Guía paso a paso · INQBA</title>
+<meta name="description" content="Guía paso a paso del Taller de Emprendimiento de Comercialización (INQBA) para crear, publicar y mantener el sitio web de tu emprendimiento con Claude, Hostinger y un agente de IA en WhatsApp.">
+<meta name="robots" content="noindex">
+<style>
+:root{--verde:#0E7568;--verde-osc:#0B4F47;--tinta:#14302B;--gris:#3F4B4A;--claro:#F0F6F4;--borde:#D3E4DE;--lima:#CAE327;--blanco:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--claro);line-height:1.6;font-size:17px}
+a{color:var(--verde)}
+.envoltura{width:min(920px,100% - 2rem);margin:0 auto}
+header.portada{background:linear-gradient(135deg,var(--verde-osc),var(--verde));color:#fff;padding:2.5rem 0 3.5rem}
+.marca{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--lima)}
+header h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:.4rem 0 .6rem}
+header p{max-width:60ch;margin:0;color:#e6f2ef}
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-top:1.5rem}
+.resumen div{background:rgb(255 255 255/.1);border-radius:12px;padding:.75rem 1rem;font-size:.95rem}
+.resumen strong{display:block;color:var(--lima);font-size:1.3rem}
+.progreso{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--borde);padding:.6rem 0}
+.progreso .envoltura{display:flex;align-items:center;gap:1rem}
+.barra{flex:1;height:10px;background:var(--borde);border-radius:999px;overflow:hidden}
+.barra span{display:block;height:100%;width:0;background:var(--verde);transition:width .3s}
+.progreso small{font-weight:700;color:var(--verde-osc);white-space:nowrap}
+nav.indice{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.5rem 0}
+nav.indice a{text-decoration:none;background:#fff;border:1px solid var(--borde);border-radius:999px;padding:.3rem .8rem;font-size:.9rem;color:var(--tinta)}
+nav.indice a.hecho{background:var(--verde);color:#fff;border-color:var(--verde)}
+section.paso{background:#fff;border-radius:18px;padding:1.5rem 1.5rem 1.25rem;margin:1.25rem 0;box-shadow:0 2px 14px rgb(11 79 71/.07);scroll-margin-top:70px}
+.paso-cabecera{display:flex;gap:1rem;align-items:flex-start}
+.num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--claro);color:var(--verde);font-weight:800;font-size:1.25rem;display:grid;place-items:center;border:2px solid var(--borde)}
+.paso.hecho .num{background:var(--verde);color:#fff;border-color:var(--verde)}
+.paso h2{margin:0;font-size:1.45rem;line-height:1.25}
+.meta{color:var(--gris);font-size:.92rem;margin-top:.15rem}
+.paso ol,.paso ul{padding-left:1.3rem}
+.paso li{margin:.35rem 0}
+.consejo,.alerta{border-radius:12px;padding:.8rem 1rem;margin:1rem 0;font-size:.97rem}
+.consejo{background:var(--claro);border:1px solid var(--borde)}
+.alerta{background:#fff8db;border:1px solid #f1df8a}
+.consejo strong,.alerta strong{color:var(--verde-osc)}
+.copiar{position:relative;margin:1rem 0}
+.copiar pre{background:var(--tinta);color:#eaf4f1;border-radius:12px;padding:1rem;padding-top:2.6rem;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;max-height:340px;overflow:auto;margin:0}
+.copiar .etiqueta{position:absolute;top:.6rem;left:1rem;color:var(--lima);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.copiar button{position:absolute;top:.45rem;right:.5rem}
+button,.boton{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.5rem 1rem;cursor:pointer;background:var(--lima);color:var(--tinta);text-decoration:none;display:inline-block}
+.listo{display:flex;align-items:center;gap:.6rem;margin-top:1.1rem;padding-top:1rem;border-top:1px dashed var(--borde);font-weight:700;color:var(--verde-osc);cursor:pointer}
+.listo input{width:22px;height:22px;accent-color:var(--verde)}
+.req{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:1rem 0}
+.req label{display:flex;gap:.6rem;align-items:flex-start;background:var(--claro);border-radius:12px;padding:.75rem;cursor:pointer}
+.req input{margin-top:.3rem;accent-color:var(--verde)}
+details{background:var(--claro);border-radius:12px;padding:.75rem 1rem;margin:.6rem 0}
+details summary{cursor:pointer;font-weight:700}
+.modulos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem;margin:1rem 0;padding:0;list-style:none}
+.modulos li{background:var(--claro);border-radius:10px;padding:.5rem .75rem;margin:0;font-size:.93rem}
+.modulos b{color:var(--verde)}
+footer{color:var(--gris);font-size:.9rem;padding:2rem 0 3rem;text-align:center}
+section.paso.final{background:linear-gradient(135deg,var(--verde-osc),var(--verde));color:#fff}
+.final h2,.final .meta,.final .listo{color:#fff}.final .listo{border-color:rgb(255 255 255/.35)}
+.final .num{background:var(--lima);color:var(--tinta);border-color:var(--lima)}
+:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
+@media print{.progreso,nav.indice,.copiar button{display:none}section.paso{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="envoltura">
+    <div class="marca">INQBA · Taller de Emprendimiento de Comercialización</div>
+    <h1>Tu sitio web con IA, paso a paso</h1>
+    <p>Vas a crear el sitio de tu emprendimiento conversando con Claude, lo vas a publicar en internet y vas a dejar listo un agente de IA que atienda a tus clientes por WhatsApp. No necesitas saber programar.</p>
+    <div class="resumen">
+      <div><strong>~3 horas</strong>de principio a fin</div>
+      <div><strong>10 pasos</strong>marca cada uno al terminar</div>
+      <div><strong>1 sitio + 1 agente</strong>listos para tus clientes</div>
+    </div>
+  </div>
+</header>
+
+<div class="progreso" aria-live="polite">
+  <div class="envoltura">
+    <div class="barra" role="progressbar" aria-label="Avance de la guía" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    <small data-avance>0 de 10</small>
+  </div>
+</div>
+
+<main class="envoltura">
+<nav class="indice" aria-label="Pasos">
+  <a href="#p0">0 · Antes</a><a href="#p1">1 · GitHub</a><a href="#p2">2 · Proyecto</a><a href="#p3">3 · Conectores</a><a href="#p4">4 · Arranque</a><a href="#p5">5 · Entrevista</a><a href="#p6">6 · Revisión</a><a href="#p7">7 · Publicar</a><a href="#p8">8 · Agente</a><a href="#p9">9 · Verificar</a>
+</nav>
+
+<section class="paso" id="p0" data-paso>
+  <div class="paso-cabecera"><div class="num">0</div><div><h2>Antes de empezar</h2><div class="meta">15 minutos · prepara tus cuentas y tu material</div></div></div>
+  <p>Marca lo que ya tienes. Lo que falte, consíguelo antes de la sesión:</p>
+  <div class="req">
+    <label><input type="checkbox" data-req="claude"><span><b>Cuenta de Claude</b> con un plan que permita proyectos y conectores (por ejemplo, Pro).</span></label>
+    <label><input type="checkbox" data-req="github"><span><b>Cuenta de GitHub</b> gratuita en <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a>. Ahí se guarda tu sitio.</span></label>
+    <label><input type="checkbox" data-req="hostinger"><span><b>Plan de hosting en Hostinger</b>. Es donde se publica tu sitio. El dominio propio es opcional.</span></label>
+    <label><input type="checkbox" data-req="wa"><span><b>WhatsApp Business</b> instalado en tu celular, con el número de tu negocio.</span></label>
+    <label><input type="checkbox" data-req="cuaderno"><span><b>Tus ejercicios del curso</b>: cliente ideal, dolores, viaje en internet y palabras clave.</span></label>
+    <label><input type="checkbox" data-req="fotos"><span><b>Imágenes de tu negocio</b>: logo, una foto para la portada, fotos de productos o del servicio y una foto tuya.</span></label>
+  </div>
+  <div class="consejo"><strong>Consejo para tus fotos:</strong> luz natural, fondo limpio, sin filtros pesados y la foto de portada en horizontal. Solo usa fotos tuyas o que tengas permiso de usar.</div>
+  <label class="listo"><input type="checkbox" data-listo> Tengo todo listo</label>
+</section>
+
+<section class="paso" id="p1" data-paso>
+  <div class="paso-cabecera"><div class="num">1</div><div><h2>Crea tu repositorio en GitHub</h2><div class="meta">5 minutos · tu copia de la plantilla del curso</div></div></div>
+  <p>Un <b>repositorio</b> es la carpeta en internet donde vive el código de tu sitio, con su historial de cambios. Vas a crear el tuyo a partir de la plantilla del curso:</p>
+  <ol>
+    <li>Inicia sesión en GitHub y abre la plantilla: <a href="https://github.com/ioliverarom/plantilla-sitios-prueba" target="_blank" rel="noopener">github.com/ioliverarom/plantilla-sitios-prueba</a></li>
+    <li>Haz clic en el botón verde <b>Use this template</b> y luego en <b>Create a new repository</b>.</li>
+    <li>En <b>Repository name</b> escribe el nombre de tu negocio, en minúsculas y con guiones. Por ejemplo, <code>cafe-la-esquina</code>.</li>
+    <li>Elige <b>Private</b> y haz clic en <b>Create repository</b>.</li>
+    <li>Anota tu repositorio con este formato: <code>tu-usuario/nombre-del-repositorio</code>. Lo vas a necesitar en el paso 4.</li>
+  </ol>
+  <label class="listo"><input type="checkbox" data-listo> Ya tengo mi repositorio</label>
+</section>
+
+<section class="paso" id="p2" data-paso>
+  <div class="paso-cabecera"><div class="num">2</div><div><h2>Crea tu proyecto en Claude</h2><div class="meta">10 minutos · el espacio donde trabajarás tu sitio</div></div></div>
+  <ol>
+    <li>Entra a <a href="https://claude.ai/projects" target="_blank" rel="noopener">claude.ai</a>, abre <b>Projects</b> (Proyectos) y crea uno nuevo. Ponle de nombre <i>Sitio web de [tu negocio]</i>.</li>
+    <li>Haz clic en <b>Set project instructions</b> (instrucciones del proyecto), pega el texto de abajo completo y guarda.</li>
+    <li>Con el botón <b>+</b> del proyecto, sube tus ejercicios del curso, tu logo y tus fotos.</li>
+  </ol>
+  <div class="copiar"><span class="etiqueta">Instrucciones del proyecto</span><button type="button" data-copiar="instrucciones">Copiar</button><pre id="instrucciones"># Instrucciones del proyecto: Mi sitio web con IA
+
+Eres el asistente que construye, publica y mantiene el sitio web de mi emprendimiento, y que prepara el manual de mi agente de IA para WhatsApp Business. Yo no sé programar: explícame todo en lenguaje sencillo, un paso a la vez.
+
+## Cómo trabajamos
+
+1. **Entrevista.** Cuando te escriba "Empecemos mi sitio", hazme la entrevista por módulos (abajo). Antes de preguntar, revisa los archivos que subí a este proyecto y confirma lo que ya esté ahí.
+2. **Resumen.** Al terminar, muéstrame un resumen completo (el brief) organizado por secciones del sitio, con las imágenes asignadas y la configuración del agente. No construyas nada hasta que yo diga "sí".
+3. **Construcción.** Mi sitio vive en mi repositorio de GitHub, creado a partir de la plantilla del curso. Pide acceso a ese repositorio. Llena `_fuente/sitio.json` con mis respuestas, copia mis imágenes optimizadas a `assets/img/`, ejecuta `python3 _fuente/construir.py` y muéstrame capturas de cómo se ve en celular y en computadora.
+4. **Publicación.** Con el conector de Hostinger, publica el sitio desde mi repositorio. Si no tengo sitio en Hostinger, crea uno nuevo con dirección temporal. Si ya tengo uno, pregúntame antes, porque publicar reemplaza su contenido. Si Hostinger pide conectar GitHub, guíame paso a paso en hPanel.
+5. **Agente.** Entrégame los archivos de la carpeta `_agente/` y guíame para cargarlos en WhatsApp Business siguiendo `_agente/LEEME.md`.
+6. **Cambios.** Después, cuando te pida un cambio, edita `sitio.json`, vuelve a generar, muéstrame el resultado y publícalo solo cuando yo lo apruebe. Si cambian el catálogo, los precios o las preguntas frecuentes, recuérdame actualizar el agente.
+
+## Reglas de la entrevista
+
+- Un módulo a la vez, máximo 3 a 5 preguntas por mensaje, con un ejemplo breve en cada pregunta.
+- Si me atoro, propón 2 o 3 opciones basadas en lo que ya dije y déjame elegir.
+- Usa mis palabras para los dolores y beneficios de mis clientes.
+- Al final de cada módulo, resume en 2 o 3 líneas y pide que confirme.
+
+## Módulos
+
+0. **Arranque:** nombre del emprendimiento; servicios, productos o ambos; logo, fotos y colores; dominio o sitio actual; WhatsApp Business.
+1. **Qué vendes y a quién:** problema que resuelvo y para quién; dónde opero; qué me hace diferente. Propón 3 frases principales para la portada.
+2. **Cliente ideal:** datos demográficos, perfil, costumbres, objetivos, uso de internet y si pregunta a una IA antes de comprar.
+3. **El problema y la tormenta:** qué le pasaba cuando empezó a buscar; qué necesidad tenía; 3 a 5 dolores con sus palabras; qué intentó antes.
+4. **El arcoíris:** cómo cambia su situación conmigo (de A a B); qué sueños le ayudo a alcanzar.
+5. **Quién soy:** mi historia en 3 o 4 líneas; credenciales y cifras reales; foto mía o del equipo.
+6. **Catálogo:** de 3 a 5 productos o servicios principales, cada uno con nombre, para quién es, qué incluye, opciones, precio (o "desde" o "por cotización") y entrega. Garantía o devoluciones.
+7. **Prueba social:** testimonios reales con permiso; redes sociales.
+8. **Preguntas frecuentes:** lo que siempre me preguntan y lo que frena a mis clientes.
+9. **Contacto:** WhatsApp Business, correo, horario, dirección o zona de servicio, acción principal.
+10. **Búsqueda:** cómo me buscaría mi cliente en Google y cómo se lo preguntaría a una IA; competidores; frase de anuncio.
+11. **Imágenes:** pídeme subir al proyecto el logo, la foto de portada, fotos de productos o del servicio, mi foto y la del local. Pregunta qué muestra cada una, en qué sección va y si tengo derecho a usarla.
+12. **Estilo visual:** 2 o 3 sitios que me gusten, tres palabras de estilo, colores.
+13. **Mi agente de IA:** cómo habla (tú o usted, emojis); qué datos pide para cotizar; qué temas me pasa a mí; qué responde fuera de horario; qué nunca debe prometer.
+14. **Datos legales:** a nombre de quién opera el negocio, domicilio, datos personales que pediré y para qué, correo de privacidad.
+
+## Reglas que nunca se rompen
+
+- **No inventes** testimonios, cifras, credenciales, clientes, precios ni datos legales. Si falta algo, déjalo marcado como pendiente.
+- **No uses** fotos genéricas como si fueran de mi negocio, ni fotos de personas sin confirmar que hay permiso.
+- **El aviso de privacidad es un modelo base:** recuérdame revisarlo; no es asesoría legal.
+- **Mantén el sitio fuera de Google** (`"indexable": false`) hasta que yo diga que ya está listo para publicarse oficialmente.
+- **No publiques ni reemplaces nada** en Hostinger sin mi confirmación.
+- **No me pidas contraseñas.** Si una página pide iniciar sesión, lo hago yo.</pre></div>
+  <div class="consejo"><strong>¿Por qué todo en un proyecto?</strong> Así Claude recuerda tu negocio, tus fotos y las reglas en cada conversación, y puedes volver cuando quieras a hacer cambios.</div>
+  <label class="listo"><input type="checkbox" data-listo> Mi proyecto tiene instrucciones y archivos</label>
+</section>
+
+<section class="paso" id="p3" data-paso>
+  <div class="paso-cabecera"><div class="num">3</div><div><h2>Conecta Hostinger y GitHub a Claude</h2><div class="meta">10 minutos · para que Claude pueda guardar y publicar tu sitio</div></div></div>
+  <ol>
+    <li>En Claude, entra a <b>Customize → Connectors</b> (Personalizar → Conectores).</li>
+    <li>Busca <b>Hostinger</b>, haz clic en <b>Connect</b> e inicia sesión con tu cuenta de Hostinger.</li>
+    <li>Busca <b>GitHub</b> y conéctalo con tu cuenta. Si GitHub pregunta a qué repositorios dar acceso, elige solo el que creaste en el paso 1.</li>
+  </ol>
+  <div class="alerta"><strong>Importante:</strong> nunca le escribas contraseñas a Claude en el chat. Cuando una página pida iniciar sesión, hazlo tú directamente en esa página.</div>
+  <label class="listo"><input type="checkbox" data-listo> Hostinger y GitHub están conectados</label>
+</section>
+
+<section class="paso" id="p4" data-paso>
+  <div class="paso-cabecera"><div class="num">4</div><div><h2>Arranca con el prompt de inicio</h2><div class="meta">2 minutos · la primera instrucción</div></div></div>
+  <ol>
+    <li>Abre un chat nuevo <b>dentro de tu proyecto</b>.</li>
+    <li>Copia el prompt, cambia lo que está entre corchetes [ ] por tus datos y envíalo.</li>
+  </ol>
+  <div class="copiar"><span class="etiqueta">Prompt de inicio</span><button type="button" data-copiar="prompt">Copiar</button><pre id="prompt">Empecemos mi sitio.
+
+Mi emprendimiento se llama [NOMBRE] y [en una frase: qué vendo y a quién].
+
+Ya subí a este proyecto [los archivos que subiste: ejercicios del cuaderno, logo, fotos…].
+Mi repositorio de GitHub es [tu-usuario/nombre-del-repositorio].
+
+Revisa primero mis archivos y luego empieza la entrevista por el módulo 0.</pre></div>
+  <label class="listo"><input type="checkbox" data-listo> Envié el prompt y Claude empezó la entrevista</label>
+</section>
+
+<section class="paso" id="p5" data-paso>
+  <div class="paso-cabecera"><div class="num">5</div><div><h2>Responde la entrevista</h2><div class="meta">≈2 horas · la parte más importante</div></div></div>
+  <p>Claude te hará preguntas por módulos, unas pocas a la vez. Tus respuestas se convierten en los textos de tu sitio y en lo que sabrá tu agente de IA.</p>
+  <ul class="modulos">
+    <li><b>0</b> Arranque</li><li><b>1</b> Qué vendes y a quién</li><li><b>2</b> Cliente ideal</li><li><b>3</b> El problema y la tormenta</li><li><b>4</b> El arcoíris</li><li><b>5</b> Quién eres</li><li><b>6</b> Catálogo</li><li><b>7</b> Prueba social</li><li><b>8</b> Preguntas frecuentes</li><li><b>9</b> Contacto</li><li><b>10</b> Búsqueda (SEO y GEO)</li><li><b>11</b> Imágenes</li><li><b>12</b> Estilo visual</li><li><b>13</b> Tu agente de IA</li><li><b>14</b> Datos legales</li>
+  </ul>
+  <div class="consejo"><strong>Para que tu sitio quede mejor:</strong>
+    <ul>
+      <li>Responde con tus palabras y con ejemplos reales; son más valiosos que una redacción perfecta.</li>
+      <li>Si te atoras, escribe "dame opciones" y elige una.</li>
+      <li>No inventes testimonios ni cifras. Si aún no los tienes, la sección queda pendiente.</li>
+      <li>Puedes pausar y continuar después en el mismo chat.</li>
+    </ul>
+  </div>
+  <label class="listo"><input type="checkbox" data-listo> Terminé la entrevista</label>
+</section>
+
+<section class="paso" id="p6" data-paso>
+  <div class="paso-cabecera"><div class="num">6</div><div><h2>Revisa el resumen y la primera versión</h2><div class="meta">20 minutos · tú decides qué se queda</div></div></div>
+  <ol>
+    <li>Claude te mostrará un <b>resumen completo</b> de tu sitio. Corrige lo que no te guste y responde <b>"sí"</b> cuando esté bien.</li>
+    <li>Claude construirá el sitio y te mostrará capturas en celular y en computadora.</li>
+    <li>Pide los ajustes que quieras: <i>"cambia el color principal a azul marino"</i>, <i>"acorta el texto de la portada"</i>, <i>"usa la foto del taller en la sección Quién soy"</i>.</li>
+  </ol>
+  <div class="consejo"><strong>Recuadros de "pendiente":</strong> si ves "Imagen pendiente" o "Testimonios pendientes", es a propósito. Te indica qué material falta, en lugar de inventarlo.</div>
+  <label class="listo"><input type="checkbox" data-listo> Aprobé la primera versión</label>
+</section>
+
+<section class="paso" id="p7" data-paso>
+  <div class="paso-cabecera"><div class="num">7</div><div><h2>Publica tu sitio en Hostinger</h2><div class="meta">20 minutos · tu sitio en internet</div></div></div>
+  <ol>
+    <li>Escríbele a Claude: <i>"Publica mi sitio en Hostinger"</i>.</li>
+    <li>Si no tienes un sitio en Hostinger, Claude crea uno nuevo con una dirección temporal (algo como <code>nombre-123.hostingersite.com</code>). Si ya tienes uno, Claude te preguntará antes, porque publicar reemplaza lo que haya.</li>
+    <li><b>Una sola vez:</b> conecta tu GitHub con Hostinger para que cada cambio se publique solo. En <a href="https://hpanel.hostinger.com" target="_blank" rel="noopener">hPanel</a>, entra a <b>Websites</b>, abre el <b>Dashboard</b> de tu sitio, ve a <b>Advanced → Git</b> y haz clic en <b>Continue with GitHub</b>. Autoriza solo tu repositorio.</li>
+    <li>Abre la dirección de tu sitio en tu celular y revísalo.</li>
+  </ol>
+  <div class="consejo"><strong>¿Tienes dominio propio?</strong> Pídele a Claude que lo conecte a tu sitio. Mientras lo pruebas, tu sitio se queda fuera de Google; avísale a Claude cuando quieras que aparezca en búsquedas.</div>
+  <label class="listo"><input type="checkbox" data-listo> Mi sitio ya se ve en internet</label>
+</section>
+
+<section class="paso" id="p8" data-paso>
+  <div class="paso-cabecera"><div class="num">8</div><div><h2>Activa tu agente de IA en WhatsApp</h2><div class="meta">30 minutos · atención automática a tus clientes</div></div></div>
+  <p>Los botones de WhatsApp de tu sitio llevan a tus clientes con un agente de IA que responde dudas y toma los datos para cotizar.</p>
+  <ol>
+    <li>Pídele a Claude: <i>"Dame el manual de mi agente"</i>. Te entregará 5 archivos y una guía.</li>
+    <li>En la app <b>WhatsApp Business</b> de tu celular, entra a <b>Herramientas → Agente de IA</b>.</li>
+    <li>Copia las <b>instrucciones</b> y la <b>información del negocio</b>, agrega las <b>preguntas frecuentes</b> y sube el <b>catálogo</b>, como indica la guía.</li>
+    <li><b>Pruébalo</b> escribiéndole desde otro número antes de activarlo para todos tus clientes.</li>
+  </ol>
+  <div class="alerta"><strong>Revisa siempre:</strong> que el agente no prometa precios, descuentos o tiempos que no están en tu información, y que te pase las quejas y los pedidos especiales. Si la opción de agente de IA no aparece en tu WhatsApp, puede que aún no esté disponible para tu cuenta: avísale a tu profesor.</div>
+  <label class="listo"><input type="checkbox" data-listo> Mi agente responde en WhatsApp</label>
+</section>
+
+<section class="paso final" id="p9" data-paso>
+  <div class="paso-cabecera"><div class="num">9</div><div><h2>Verifica y entrega</h2><div class="meta">10 minutos · lista final</div></div></div>
+  <ul>
+    <li>Tu sitio abre en el celular y se ve bien.</li>
+    <li>Los botones de WhatsApp abren tu chat y el agente responde.</li>
+    <li>Tus productos o servicios tienen su página, con precio o "por cotización".</li>
+    <li>Revisaste el aviso de privacidad y pusiste tus datos.</li>
+    <li>No hay testimonios ni cifras inventados.</li>
+  </ul>
+  <p><b>Entrega a tu profesor:</b> la dirección de tu sitio y una captura de una conversación con tu agente.</p>
+  <label class="listo"><input type="checkbox" data-listo> ¡Terminé!</label>
+</section>
+
+<section class="paso" id="ayuda">
+  <h2>¿Algo no funciona?</h2>
+  <details><summary>Claude no puede guardar en mi repositorio</summary><p>Revisa que GitHub esté conectado en Conectores y que le diste acceso a tu repositorio. Escríbele a Claude el nombre exacto: <code>tu-usuario/nombre-del-repositorio</code>.</p></details>
+  <details><summary>No encuentro la opción Git en hPanel</summary><p>Asegúrate de abrir el Dashboard del sitio correcto. Git está en el menú lateral, dentro de Advanced (Avanzado). Si tu plan no la muestra, pídele a Claude la ruta de respaldo para publicar.</p></details>
+  <details><summary>Mi sitio no se actualizó</summary><p>Pídele a Claude: "Revisa si se publicó el último cambio". A veces tarda un par de minutos. Recarga la página en el celular.</p></details>
+  <details><summary>No aparece el agente de IA en WhatsApp Business</summary><p>Actualiza la app. La función no está disponible en todas las cuentas o países todavía. Mientras tanto, tus clientes pueden escribirte directo y tú respondes.</p></details>
+  <details><summary>Quiero cambiar algo después</summary><p>Vuelve a tu proyecto y pídelo en lenguaje normal: "agrega un producto nuevo", "cambia el horario", "pon esta foto en la portada". Si cambias catálogo, precios o preguntas frecuentes, actualiza también tu agente.</p></details>
+</section>
+</main>
+
+<footer>INQBA La Escuela de Negocios · Taller de Emprendimiento de Comercialización · Mtro. Iván Olivera Romero<br>La estructura del sitio se basa en el seminario "Vender en Internet" (IPP).</footer>
+
+<script>
+(function(){
+  var CLAVE='guia-sitio-ia-v1', estado={};
+  try{estado=JSON.parse(localStorage.getItem(CLAVE))||{};}catch(e){}
+  function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(estado));}catch(e){}}
+  var pasos=[].slice.call(document.querySelectorAll('[data-paso]'));
+  function pintar(){
+    var hechos=0;
+    pasos.forEach(function(p){
+      var ok=!!estado[p.id];
+      p.classList.toggle('hecho',ok);
+      var c=p.querySelector('[data-listo]'); if(c) c.checked=ok;
+      var a=document.querySelector('nav.indice a[href="#'+p.id+'"]'); if(a) a.classList.toggle('hecho',ok);
+      if(ok) hechos++;
+    });
+    document.querySelector('.barra span').style.width=(hechos/pasos.length*100)+'%';
+    document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',Math.round(hechos/pasos.length*100));
+    document.querySelector('[data-avance]').textContent=hechos+' de '+pasos.length;
+  }
+  pasos.forEach(function(p){
+    var c=p.querySelector('[data-listo]');
+    if(c) c.addEventListener('change',function(){estado[p.id]=c.checked;guardar();pintar();});
+  });
+  document.querySelectorAll('[data-req]').forEach(function(c){
+    var k='req-'+c.getAttribute('data-req'); c.checked=!!estado[k];
+    c.addEventListener('change',function(){estado[k]=c.checked;guardar();});
+  });
+  document.querySelectorAll('[data-copiar]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.getAttribute('data-copiar')).textContent;
+      function hecho(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(hecho,function(){alternativa(t);hecho();});}
+      else{alternativa(t);hecho();}
+    });
+  });
+  function alternativa(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+  pintar();
+})();
+</script>
+</body>
+</html>
