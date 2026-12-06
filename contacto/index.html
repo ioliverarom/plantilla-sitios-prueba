@@ -42,20 +42,7 @@
       <h1>Contacto</h1>
       <p>Cuéntanos qué necesitas y te enviamos tu cotización.</p>
       <p class="aviso-error" data-error hidden>No pudimos enviar tu mensaje. Revisa los datos o escríbenos por WhatsApp.</p>
-      
-<form class="formulario" action="/enviar.php" method="post">
-  <label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo electrónico<input type="email" name="correo" required autocomplete="email"></label>
-  <label>Teléfono o WhatsApp<input type="tel" name="telefono" autocomplete="tel"></label>
-  <label>Me interesa
-    <select name="interes"><option value="">Selecciona una opción</option><option>Vajilla artesanal para 4 personas</option><option>Tazas artesanales</option><option>Taller de torno para principiantes</option><option>Otro</option></select>
-  </label>
-  <label>Mensaje<textarea name="mensaje" rows="5" required></textarea></label>
-  <label class="oculto" aria-hidden="true">No llenar<input name="sitio_web" tabindex="-1" autocomplete="off"></label>
-  <label class="casilla"><input type="checkbox" name="acepto" value="si" required>
-    He leído el <a href="/aviso-de-privacidad/" target="_blank">aviso de privacidad</a> y acepto el uso de mis datos para responder mi solicitud.</label>
-  <button class="boton" type="submit">Enviar solicitud</button>
-</form>
+      <div class="pendiente-caja"><strong>Formulario pendiente de activar.</strong> Falta configurar el correo que recibirá los mensajes. Mientras tanto, escríbenos por WhatsApp.</div>
     </div>
     <aside class="contacto-datos">
       <h2 class="h3">La forma más rápida</h2>
