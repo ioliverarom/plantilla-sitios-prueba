@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de tu sitio · Barro y Fuego</title>
+<style>
+:root{--prim:#B4532A;--acento:#1F4E5F;--bg:#F5F6F8;--card:#fff;--ink:#1E2530;--soft:#5B6472;--line:#DDE1E7;--aviso:#FFF4DC;--avisoTxt:#7A5200}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--prim)}
+header{background:var(--prim);color:#fff;padding:36px 20px 30px}
+header .w{max-width:1040px;margin:0 auto}
+.kick{opacity:.8;font-size:15px;margin:0 0 6px}
+header h1{font-size:clamp(28px,4vw,40px)}
+header p.lead{margin:12px 0 0;max-width:62ch;opacity:.92}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 140px}
+.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.como div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.como b{display:block;color:var(--prim);margin-bottom:2px}
+.pend{background:var(--aviso);border-radius:14px;padding:16px 20px;margin-bottom:30px}
+.pend h2{font-size:18px;color:var(--avisoTxt);margin-bottom:8px}
+.pend ul{margin:0;padding-left:20px}
+.pend button{all:unset;cursor:pointer;font-weight:700;color:var(--avisoTxt);text-decoration:underline}
+nav.saltos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+nav.saltos a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14.5px}
+section.grupo{margin:0 0 40px;scroll-margin-top:16px}
+section.grupo>h2{font-size:24px;margin:0 0 4px}
+section.grupo>p{color:var(--soft);margin:0 0 16px}
+.marco{border:1px solid var(--line);border-radius:18px;background:#E9ECF1;padding:0 14px 14px;overflow:hidden}
+.barra{display:flex;align-items:center;gap:8px;padding:10px 4px}
+.barra i{width:10px;height:10px;border-radius:50%;background:#C5CBD4;display:block}
+.barra span{flex:1;background:#fff;border-radius:8px;padding:3px 12px;font-size:13px;color:var(--soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pila{display:grid;gap:10px}
+.rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.zona{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:16px}
+.zona.foco{outline:3px solid var(--acento);outline-offset:2px}
+.zhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cod{font:800 17px/1 system-ui,sans-serif;background:var(--prim);color:#fff;border-radius:10px;padding:8px 10px;min-width:48px;text-align:center}
+.zhead h3{font-size:18px;flex:1}
+.ver{font-size:14px;white-space:nowrap}
+.muestra{margin:10px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.muestra li{margin:2px 0}
+.muestra li:first-child{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--aviso);color:var(--avisoTxt);border-radius:99px;padding:3px 10px;font-size:13.5px;font-weight:600}
+button{font:600 15px system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--prim);padding:8px 14px;cursor:pointer;min-height:40px}
+button.prim{background:var(--prim);color:#fff;border-color:var(--prim)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.abrir{margin-top:12px}
+.editor{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.editor label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+textarea{width:100%;font:15px/1.5 system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:84px;resize:vertical;color:var(--ink)}
+.ejemplos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ejemplos button{font-weight:500;font-size:13.5px;min-height:32px;padding:4px 10px;border-radius:99px;color:var(--soft)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap}
+.lista{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.08);padding:12px 20px}
+.lista .w{max-width:1040px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lista .txt{flex:1;font-size:15px}
+.lista pre{display:none}
+.nota{font-size:14px;color:var(--soft)}
+.vacia{color:var(--soft)}
+@media(max-width:720px){.como,.rejilla{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <p class="kick">Mapa de tu sitio</p>
+  <h1>Barro y Fuego</h1>
+  <p class="lead">Cada parte de tu sitio tiene un código. Úsalo para decirle a Claude exactamente qué quieres cambiar.</p>
+</div></header>
+<main>
+  <div class="como">
+    <div><b>1. Encuentra la zona</b>Busca abajo la parte que quieres cambiar y fíjate en su código (por ejemplo I2).</div>
+    <div><b>2. Escribe el cambio</b>Da clic en «Pedir un cambio», escribe qué quieres y agrégalo a tu lista. Puedes juntar varios.</div>
+    <div><b>3. Mándalo a Claude</b>Copia tu lista y pégala en el chat de tu proyecto. Claude te muestra el resultado antes de publicar.</div>
+  </div>
+  <div id="pend"></div>
+  <nav class="saltos" id="saltos" aria-label="Grupos de zonas"></nav>
+  <div id="grupos"></div>
+</main>
+<div class="lista" role="region" aria-label="Tu lista de cambios"><div class="w">
+  <span class="txt" id="ltxt"></span>
+  <button type="button" id="limpiar">Vaciar</button>
+  <button type="button" class="prim" id="copiar">Copiar mi lista</button>
+</div></div>
+<script>
+{
+const D={"negocio": "Barro y Fuego", "dominio": "https://orderly-gray-grouse-60.hostingersite.com", "zonas": [{"grupo": "inicio", "codigo": "I1", "nombre": "Portada", "ruta": "/", "campo": "inicio.gancho", "muestra": ["Piezas hechas a mano que convierten cada comida en un momento especial", "Cerámica artesanal poblana para tu mesa, y talleres para que crees la tuya.", "Botón: Cotiza por WhatsApp"], "pendientes": ["Falta la imagen de portada (Vajilla de cerámica artesanal sobre una mesa de madera)."], "ejemplos": ["Cambia el título por uno más corto", "Usa mi foto del local como imagen"]}, {"grupo": "inicio", "codigo": "I2", "nombre": "El problema de tu cliente", "ruta": "/", "campo": "inicio.problema", "muestra": ["¿Tu mesa se siente igual a la de todos?", "Las vajillas de tienda departamental son prácticas, pero no cuentan ninguna historia. Cuando recibes invitados o regalas algo, quieres que…", "Quieres algo con alma, no otro plato más."], "pendientes": [], "ejemplos": ["Haz el texto más breve", "Usa las palabras que me dicen mis clientes: …"]}, {"grupo": "inicio", "codigo": "I3", "nombre": "Así se siente (dolores)", "ruta": "/", "campo": "inicio.tormenta", "muestra": ["Sabemos lo que se siente", "• Buscas un regalo especial y todo lo que encuentras es genérico.", "• Te encanta la talavera, pero los diseños tradicionales no van con tu casa.", "• Compraste artesanía en línea y llegó rota o distinta a la foto.", "• Siempre quisiste aprender cerámica, pero no sabes por dónde empezar."], "pendientes": [], "ejemplos": ["Quita el tercer dolor", "Agrega este dolor: …"]}, {"grupo": "inicio", "codigo": "I4", "nombre": "Beneficios", "ruta": "/", "campo": "inicio.arcoiris", "muestra": ["Con Barro y Fuego…", "• Piezas únicas", "• Diseño contemporáneo", "• Envío seguro", "• Aprendes desde cero"], "pendientes": ["Falta la imagen de beneficios (Manos modelando barro en el torno)."], "ejemplos": ["Cambia el orden de los beneficios", "Agrega un beneficio sobre …"]}, {"grupo": "inicio", "codigo": "I5", "nombre": "Quiénes somos", "ruta": "/", "campo": "inicio.quien", "muestra": ["Hola, somos Barro y Fuego", "Somos un taller familiar de Puebla. Ayudamos a personas que valoran lo hecho a mano a tener piezas con historia en su mesa, y a quienes sue…"], "pendientes": ["Falta la imagen de quiénes somos (Equipo del taller Barro y Fuego)."], "ejemplos": ["Agrega mi foto con el equipo", "Corrige el año en que abrimos"]}, {"grupo": "inicio", "codigo": "I6", "nombre": "Catálogo (tarjetas)", "ruta": "/#catalogo", "campo": "catalogo", "muestra": ["• Vajilla artesanal para 4 personas", "• Tazas artesanales", "• Taller de torno para principiantes"], "pendientes": [], "ejemplos": ["Pon primero los servicios", "Agrega un producto nuevo: …"]}, {"grupo": "inicio", "codigo": "I7", "nombre": "Cómo comprar", "ruta": "/", "campo": "inicio.oferta", "muestra": ["Cómo comprar", "Elige tus piezas o tu taller, escríbenos por WhatsApp o llena el formulario y te enviamos tu cotización con envío incluido.", "Si una pieza llega dañada, te la reponemos sin costo."], "pendientes": [], "ejemplos": ["Agrega que aceptamos tarjeta", "Aclara la política de devoluciones"]}, {"grupo": "inicio", "codigo": "I8", "nombre": "Testimonios", "ruta": "/", "campo": "inicio.testimonios", "muestra": ["Aún no hay testimonios: la sección muestra un aviso de pendiente."], "pendientes": ["Faltan testimonios reales de clientes, con su permiso."], "ejemplos": ["Agrega este testimonio: …, de …", "Quita el aviso de testimonios pendientes"]}, {"grupo": "inicio", "codigo": "I9", "nombre": "Preguntas frecuentes", "ruta": "/#preguntas", "campo": "inicio.faq", "muestra": ["• ¿Hacen envíos a todo México?", "• ¿Las piezas se pueden usar en microondas y lavavajillas?", "• ¿Necesito experiencia para el taller de torno?", "• ¿Hacen pedidos personalizados?"], "pendientes": [], "ejemplos": ["Agrega la pregunta: ¿…?", "Cambia la respuesta sobre …"]}, {"grupo": "inicio", "codigo": "I10", "nombre": "Cierre", "ruta": "/", "campo": "inicio.cierre", "muestra": ["Pasa de una mesa más a una mesa que cuenta tu historia", "Escríbenos hoy y recibe tu cotización en menos de 24 horas hábiles.", "Botón: Quiero mi cotización"], "pendientes": [], "ejemplos": ["Cambia el texto del botón", "Haz la invitación más directa"]}, {"grupo": "catalogo", "codigo": "P1", "nombre": "Vajilla artesanal para 4 personas", "ruta": "/productos/vajilla-artesanal/", "campo": "catalogo[0]", "muestra": ["16 piezas modeladas y pintadas a mano: platos, tazones y tazas.", "Precio: $3,200 MXN", "Ideal para: Para quien quiere estrenar casa, renovar su mesa o hacer un regalo memorable.", "Opciones: Azul cobalto, Terracota, Verde salvia", "Elaboración de 2 a 3 semanas. Envío a todo México."], "pendientes": ["Falta la imagen de Vajilla artesanal para 4 personas (Vajilla artesanal de 16 piezas en tono terracota)."], "ejemplos": ["Cambia el precio a …", "Agrega la opción …"]}, {"grupo": "catalogo", "codigo": "P2", "nombre": "Tazas artesanales", "ruta": "/productos/tazas-artesanales/", "campo": "catalogo[1]", "muestra": ["Tazas de 350 ml, perfectas para café o regalo.", "Precio: $280 MXN", "Ideal para: Para amantes del café y para regalos corporativos.", "Opciones: Azul cobalto, Terracota, Verde salvia, Blanco hueso", "Disponibles en existencia. Envío a todo México."], "pendientes": ["Falta la imagen de Tazas artesanales (Taza artesanal color verde salvia)."], "ejemplos": ["Cambia el precio a …", "Agrega la opción …"]}, {"grupo": "catalogo", "codigo": "P3", "nombre": "Taller de torno para principiantes", "ruta": "/servicios/taller-de-torno/", "campo": "catalogo[2]", "muestra": ["4 sesiones de 2 horas para crear tus primeras piezas.", "Precio: $2,400 MXN", "Ideal para: Para adultos sin experiencia que quieren una actividad creativa y relajante.", "Presencial en nuestro taller de Puebla. Grupos entre semana y sábados."], "pendientes": ["Falta la imagen de Taller de torno para principiantes (Alumna trabajando en el torno de cerámica)."], "ejemplos": ["Cambia el precio a …", "Agrega la opción …"]}, {"grupo": "contacto", "codigo": "C1", "nombre": "Contacto y formulario", "ruta": "/contacto/", "campo": "negocio + configuracion.correo_formulario", "muestra": ["WhatsApp: +52 222 825 4801", "Correo: hola@ejemplo.com", "Horario: Lunes a viernes 10:00 a 18:00; Sábado 10:00 a 14:00", "Calle de ejemplo 123, Centro, Puebla, Puebla"], "pendientes": ["Falta el correo que recibe el formulario."], "ejemplos": ["Cambia el horario del domingo", "Agrega la liga de Google Maps"]}, {"grupo": "todo", "codigo": "G1", "nombre": "Encabezado y menú", "ruta": "/", "campo": "negocio.logo", "muestra": ["Logo: texto con el nombre", "Menú: Catálogo, Preguntas, Contacto"], "pendientes": [], "ejemplos": ["Agranda el logo", "Agrega «Servicios» al menú"]}, {"grupo": "todo", "codigo": "G2", "nombre": "Pie de página", "ruta": "/", "campo": "negocio", "muestra": ["Cerámica artesanal hecha en Puebla", "Puebla y envíos a todo México"], "pendientes": [], "ejemplos": ["Agrega mi Instagram: …", "Cambia la frase del pie"]}, {"grupo": "todo", "codigo": "G3", "nombre": "Botón flotante de WhatsApp", "ruta": "/", "campo": "negocio.whatsapp", "muestra": ["Abre el chat con 522228254801"], "pendientes": [], "ejemplos": ["Cambia el mensaje que se escribe solo", "Cambia el número"]}, {"grupo": "todo", "codigo": "G4", "nombre": "Colores y letras", "ruta": "/", "campo": "marca", "muestra": ["Color principal #B4532A", "Color de acento #1F4E5F", "Letra de títulos: Georgia, 'Times New Roman', serif"], "pendientes": [], "ejemplos": ["Usa un azul más claro", "Cambia la letra de los títulos por una más moderna"]}, {"grupo": "invisible", "codigo": "B1", "nombre": "Cómo apareces en Google", "ruta": "/", "campo": "seo", "muestra": ["Título: Cerámica artesanal en Puebla y talleres de torno | Barro y Fuego", "Descripción: Vajillas y piezas de cerámica artesanal hechas a mano en Puebla, con envíos a todo México. También talleres de torno para prin…", "Visible para Google: todavía no"], "pendientes": [], "ejemplos": ["Mi sitio ya está listo, déjalo visible para Google", "Agrega «tlapalería» a las palabras clave"]}, {"grupo": "invisible", "codigo": "B2", "nombre": "Datos para buscadores y asistentes de IA", "ruta": "/llms.txt", "campo": "negocio + catalogo + inicio.faq", "muestra": ["Ficha del negocio, productos y preguntas frecuentes en formato que leen Google y las IA (se genera solo)."], "pendientes": [], "ejemplos": ["Revisa que mi horario esté bien en los datos para Google"]}, {"grupo": "invisible", "codigo": "A1", "nombre": "Tu agente de WhatsApp", "ruta": "", "campo": "agente", "muestra": ["Tono: Cálido, cercano y claro. Tutea al cliente. Respuestas breves (2 a 4 líneas) y con un solo emoji como máximo.", "Objetivo: Resolver dudas sobre productos, talleres, precios, envíos y horarios, y guiar al cliente a pedir su cotización."], "pendientes": [], "ejemplos": ["Que el agente hable de tú", "Dame el manual de mi agente actualizado"]}, {"grupo": "legal", "codigo": "L1", "nombre": "Aviso de privacidad", "ruta": "/aviso-de-privacidad/", "campo": "legal", "muestra": ["Responsable: [Nombre completo o razón social del responsable]", "Actualizado: 5 de diciembre de 2026"], "pendientes": [], "ejemplos": ["Cambia el correo de privacidad"]}, {"grupo": "legal", "codigo": "L2", "nombre": "Términos y condiciones", "ruta": "/terminos/", "campo": "legal + inicio.oferta", "muestra": ["Condiciones de compra, entregas y garantía."], "pendientes": [], "ejemplos": ["Agrega el tiempo de entrega"]}], "grupos": [["inicio", "Página de inicio"], ["catalogo", "Productos y servicios"], ["contacto", "Contacto"], ["todo", "En todo el sitio"], ["legal", "Páginas legales"], ["invisible", "Lo que no se ve"]]};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mapa_'+D.negocio;
+let lista=[];try{lista=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(lista))}catch(e){}};
+const grupoNombre=Object.fromEntries(D.grupos);
+const desc={inicio:'En el orden en que aparecen, de arriba hacia abajo.',catalogo:'Cada producto o servicio tiene su propia página.',contacto:'La página con el formulario y tus datos.',todo:'Aparecen en todas las páginas.',legal:'Textos legales del sitio.',invisible:'No se ven en la página, pero Google, las IA y tu agente los usan.'};
+
+// Pendientes
+const pend=D.zonas.flatMap(z=>z.pendientes.map(p=>({z,p})));
+document.getElementById('pend').innerHTML=pend.length?`<div class="pend"><h2>Pendientes (${pend.length})</h2><ul>${pend.map(x=>`<li><button type="button" data-ir="${x.z.codigo}">${x.z.codigo}</button> · ${esc(x.p)}</li>`).join('')}</ul></div>`:'';
+
+// Grupos
+document.getElementById('saltos').innerHTML=D.grupos.filter(([g])=>D.zonas.some(z=>z.grupo===g)).map(([g,t])=>`<a href="#g-${g}">${esc(t)}</a>`).join('');
+const tarjeta=z=>`<article class="zona" id="z-${z.codigo}">
+  <div class="zhead"><span class="cod">${z.codigo}</span><h3>${esc(z.nombre)}</h3>${z.ruta&&D.dominio?`<a class="ver" href="${esc(D.dominio+z.ruta)}" target="_blank" rel="noopener">Ver en tu sitio ↗</a>`:''}</div>
+  <ul class="muestra">${z.muestra.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+  ${z.pendientes.length?`<div class="chips">${z.pendientes.map(p=>`<span class="chip">Pendiente: ${esc(p)}</span>`).join('')}</div>`:''}
+  <button type="button" class="abrir" data-abrir="${z.codigo}">Pedir un cambio</button>
+  <div class="editor" hidden>
+    <label for="t-${z.codigo}">¿Qué quieres cambiar en ${z.codigo}?</label>
+    <textarea id="t-${z.codigo}" placeholder="Escribe el cambio con tus palabras"></textarea>
+    <div class="ejemplos">${z.ejemplos.map(x=>`<button type="button" data-ej="${z.codigo}">${esc(x)}</button>`).join('')}</div>
+    <div class="acciones"><button type="button" class="prim" data-agregar="${z.codigo}">Agregar a mi lista</button></div>
+  </div>
+</article>`;
+document.getElementById('grupos').innerHTML=D.grupos.map(([g,t])=>{
+  const zs=D.zonas.filter(z=>z.grupo===g); if(!zs.length) return '';
+  const cuerpo=g==='inicio'?`<div class="marco"><div class="barra"><i></i><i></i><i></i><span>${esc((D.dominio||'tu-sitio')+'/')}</span></div><div class="pila">${zs.map(tarjeta).join('')}</div></div>`:`<div class="rejilla">${zs.map(tarjeta).join('')}</div>`;
+  return `<section class="grupo" id="g-${g}"><h2>${esc(t)}</h2><p>${desc[g]||''}</p>${cuerpo}</section>`}).join('');
+
+// Lista
+function mensaje(){
+  if(!lista.length) return '';
+  return `Cambios para mi sitio (según el Mapa de tu sitio):\n\n${lista.map((x,i)=>`${i+1}. Zona ${x.codigo} · ${x.nombre}: ${x.texto}`).join('\n')}\n\nHaz los cambios, muéstrame cómo queda y publícalo solo cuando yo lo apruebe.`;
+}
+function pintarLista(){
+  document.getElementById('ltxt').innerHTML=lista.length?`<b>${lista.length} cambio${lista.length>1?'s':''} en tu lista:</b> ${lista.map(x=>esc(x.codigo)).join(', ')}`:'<span class="vacia">Tu lista de cambios está vacía.</span>';
+  document.getElementById('copiar').disabled=!lista.length;document.getElementById('limpiar').disabled=!lista.length;
+}
+pintarLista();
+const zona=c=>D.zonas.find(z=>z.codigo===c);
+function ir(c){const el=document.getElementById('z-'+c);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('foco');setTimeout(()=>el.classList.remove('foco'),1800);}
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button'); if(!b) return;
+  if(b.dataset.ir) ir(b.dataset.ir);
+  if(b.dataset.abrir){const ed=b.nextElementSibling;ed.hidden=!ed.hidden;b.textContent=ed.hidden?'Pedir un cambio':'Cerrar';if(!ed.hidden)ed.querySelector('textarea').focus();}
+  if(b.dataset.ej){const ta=document.getElementById('t-'+b.dataset.ej);ta.value=b.textContent;ta.focus();}
+  if(b.dataset.agregar){const c=b.dataset.agregar,ta=document.getElementById('t-'+c),t=ta.value.trim();if(!t){ta.focus();return;}lista.push({codigo:c,nombre:zona(c).nombre,texto:t});guardar();pintarLista();ta.value='';b.textContent='Agregado ✓';setTimeout(()=>b.textContent='Agregar a mi lista',1400);}
+  if(b.id==='limpiar'){lista=[];guardar();pintarLista();}
+  if(b.id==='copiar'){const t=mensaje();try{await navigator.clipboard.writeText(t);b.textContent='Copiada ✓';}catch(e){prompt('Copia tu lista:',t);}setTimeout(()=>b.textContent='Copiar mi lista',1600);}
+});
+}
+</script>
+</body>
+</html>

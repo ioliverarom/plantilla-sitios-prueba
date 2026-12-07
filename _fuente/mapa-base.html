@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<style>
+:root{--prim:__PRIM__;--acento:__ACENTO__;--bg:#F5F6F8;--card:#fff;--ink:#1E2530;--soft:#5B6472;--line:#DDE1E7;--aviso:#FFF4DC;--avisoTxt:#7A5200}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--prim)}
+header{background:var(--prim);color:#fff;padding:36px 20px 30px}
+header .w{max-width:1040px;margin:0 auto}
+.kick{opacity:.8;font-size:15px;margin:0 0 6px}
+header h1{font-size:clamp(28px,4vw,40px)}
+header p.lead{margin:12px 0 0;max-width:62ch;opacity:.92}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 140px}
+.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.como div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.como b{display:block;color:var(--prim);margin-bottom:2px}
+.pend{background:var(--aviso);border-radius:14px;padding:16px 20px;margin-bottom:30px}
+.pend h2{font-size:18px;color:var(--avisoTxt);margin-bottom:8px}
+.pend ul{margin:0;padding-left:20px}
+.pend button{all:unset;cursor:pointer;font-weight:700;color:var(--avisoTxt);text-decoration:underline}
+nav.saltos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+nav.saltos a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14.5px}
+section.grupo{margin:0 0 40px;scroll-margin-top:16px}
+section.grupo>h2{font-size:24px;margin:0 0 4px}
+section.grupo>p{color:var(--soft);margin:0 0 16px}
+.marco{border:1px solid var(--line);border-radius:18px;background:#E9ECF1;padding:0 14px 14px;overflow:hidden}
+.barra{display:flex;align-items:center;gap:8px;padding:10px 4px}
+.barra i{width:10px;height:10px;border-radius:50%;background:#C5CBD4;display:block}
+.barra span{flex:1;background:#fff;border-radius:8px;padding:3px 12px;font-size:13px;color:var(--soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pila{display:grid;gap:10px}
+.rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.zona{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;scroll-margin-top:16px}
+.zona.foco{outline:3px solid var(--acento);outline-offset:2px}
+.zhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cod{font:800 17px/1 system-ui,sans-serif;background:var(--prim);color:#fff;border-radius:10px;padding:8px 10px;min-width:48px;text-align:center}
+.zhead h3{font-size:18px;flex:1}
+.ver{font-size:14px;white-space:nowrap}
+.muestra{margin:10px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.muestra li{margin:2px 0}
+.muestra li:first-child{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--aviso);color:var(--avisoTxt);border-radius:99px;padding:3px 10px;font-size:13.5px;font-weight:600}
+button{font:600 15px system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--prim);padding:8px 14px;cursor:pointer;min-height:40px}
+button.prim{background:var(--prim);color:#fff;border-color:var(--prim)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.abrir{margin-top:12px}
+.editor{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.editor label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+textarea{width:100%;font:15px/1.5 system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:84px;resize:vertical;color:var(--ink)}
+.ejemplos{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ejemplos button{font-weight:500;font-size:13.5px;min-height:32px;padding:4px 10px;border-radius:99px;color:var(--soft)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap}
+.lista{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.08);padding:12px 20px}
+.lista .w{max-width:1040px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lista .txt{flex:1;font-size:15px}
+.lista pre{display:none}
+.nota{font-size:14px;color:var(--soft)}
+.vacia{color:var(--soft)}
+@media(max-width:720px){.como,.rejilla{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <p class="kick">Mapa de tu sitio</p>
+  <h1>__NEGOCIO__</h1>
+  <p class="lead">Cada parte de tu sitio tiene un código. Úsalo para decirle a Claude exactamente qué quieres cambiar.</p>
+</div></header>
+<main>
+  <div class="como">
+    <div><b>1. Encuentra la zona</b>Busca abajo la parte que quieres cambiar y fíjate en su código (por ejemplo I2).</div>
+    <div><b>2. Escribe el cambio</b>Da clic en «Pedir un cambio», escribe qué quieres y agrégalo a tu lista. Puedes juntar varios.</div>
+    <div><b>3. Mándalo a Claude</b>Copia tu lista y pégala en el chat de tu proyecto. Claude te muestra el resultado antes de publicar.</div>
+  </div>
+  <div id="pend"></div>
+  <nav class="saltos" id="saltos" aria-label="Grupos de zonas"></nav>
+  <div id="grupos"></div>
+</main>
+<div class="lista" role="region" aria-label="Tu lista de cambios"><div class="w">
+  <span class="txt" id="ltxt"></span>
+  <button type="button" id="limpiar">Vaciar</button>
+  <button type="button" class="prim" id="copiar">Copiar mi lista</button>
+</div></div>
+<script>
+{
+const D=__DATOS__;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mapa_'+D.negocio;
+let lista=[];try{lista=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(lista))}catch(e){}};
+const grupoNombre=Object.fromEntries(D.grupos);
+const desc={inicio:'En el orden en que aparecen, de arriba hacia abajo.',catalogo:'Cada producto o servicio tiene su propia página.',contacto:'La página con el formulario y tus datos.',todo:'Aparecen en todas las páginas.',legal:'Textos legales del sitio.',invisible:'No se ven en la página, pero Google, las IA y tu agente los usan.'};
+
+// Pendientes
+const pend=D.zonas.flatMap(z=>z.pendientes.map(p=>({z,p})));
+document.getElementById('pend').innerHTML=pend.length?`<div class="pend"><h2>Pendientes (${pend.length})</h2><ul>${pend.map(x=>`<li><button type="button" data-ir="${x.z.codigo}">${x.z.codigo}</button> · ${esc(x.p)}</li>`).join('')}</ul></div>`:'';
+
+// Grupos
+document.getElementById('saltos').innerHTML=D.grupos.filter(([g])=>D.zonas.some(z=>z.grupo===g)).map(([g,t])=>`<a href="#g-${g}">${esc(t)}</a>`).join('');
+const tarjeta=z=>`<article class="zona" id="z-${z.codigo}">
+  <div class="zhead"><span class="cod">${z.codigo}</span><h3>${esc(z.nombre)}</h3>${z.ruta&&D.dominio?`<a class="ver" href="${esc(D.dominio+z.ruta)}" target="_blank" rel="noopener">Ver en tu sitio ↗</a>`:''}</div>
+  <ul class="muestra">${z.muestra.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+  ${z.pendientes.length?`<div class="chips">${z.pendientes.map(p=>`<span class="chip">Pendiente: ${esc(p)}</span>`).join('')}</div>`:''}
+  <button type="button" class="abrir" data-abrir="${z.codigo}">Pedir un cambio</button>
+  <div class="editor" hidden>
+    <label for="t-${z.codigo}">¿Qué quieres cambiar en ${z.codigo}?</label>
+    <textarea id="t-${z.codigo}" placeholder="Escribe el cambio con tus palabras"></textarea>
+    <div class="ejemplos">${z.ejemplos.map(x=>`<button type="button" data-ej="${z.codigo}">${esc(x)}</button>`).join('')}</div>
+    <div class="acciones"><button type="button" class="prim" data-agregar="${z.codigo}">Agregar a mi lista</button></div>
+  </div>
+</article>`;
+document.getElementById('grupos').innerHTML=D.grupos.map(([g,t])=>{
+  const zs=D.zonas.filter(z=>z.grupo===g); if(!zs.length) return '';
+  const cuerpo=g==='inicio'?`<div class="marco"><div class="barra"><i></i><i></i><i></i><span>${esc((D.dominio||'tu-sitio')+'/')}</span></div><div class="pila">${zs.map(tarjeta).join('')}</div></div>`:`<div class="rejilla">${zs.map(tarjeta).join('')}</div>`;
+  return `<section class="grupo" id="g-${g}"><h2>${esc(t)}</h2><p>${desc[g]||''}</p>${cuerpo}</section>`}).join('');
+
+// Lista
+function mensaje(){
+  if(!lista.length) return '';
+  return `Cambios para mi sitio (según el Mapa de tu sitio):\n\n${lista.map((x,i)=>`${i+1}. Zona ${x.codigo} · ${x.nombre}: ${x.texto}`).join('\n')}\n\nHaz los cambios, muéstrame cómo queda y publícalo solo cuando yo lo apruebe.`;
+}
+function pintarLista(){
+  document.getElementById('ltxt').innerHTML=lista.length?`<b>${lista.length} cambio${lista.length>1?'s':''} en tu lista:</b> ${lista.map(x=>esc(x.codigo)).join(', ')}`:'<span class="vacia">Tu lista de cambios está vacía.</span>';
+  document.getElementById('copiar').disabled=!lista.length;document.getElementById('limpiar').disabled=!lista.length;
+}
+pintarLista();
+const zona=c=>D.zonas.find(z=>z.codigo===c);
+function ir(c){const el=document.getElementById('z-'+c);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('foco');setTimeout(()=>el.classList.remove('foco'),1800);}
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button'); if(!b) return;
+  if(b.dataset.ir) ir(b.dataset.ir);
+  if(b.dataset.abrir){const ed=b.nextElementSibling;ed.hidden=!ed.hidden;b.textContent=ed.hidden?'Pedir un cambio':'Cerrar';if(!ed.hidden)ed.querySelector('textarea').focus();}
+  if(b.dataset.ej){const ta=document.getElementById('t-'+b.dataset.ej);ta.value=b.textContent;ta.focus();}
+  if(b.dataset.agregar){const c=b.dataset.agregar,ta=document.getElementById('t-'+c),t=ta.value.trim();if(!t){ta.focus();return;}lista.push({codigo:c,nombre:zona(c).nombre,texto:t});guardar();pintarLista();ta.value='';b.textContent='Agregado ✓';setTimeout(()=>b.textContent='Agregar a mi lista',1400);}
+  if(b.id==='limpiar'){lista=[];guardar();pintarLista();}
+  if(b.id==='copiar'){const t=mensaje();try{await navigator.clipboard.writeText(t);b.textContent='Copiada ✓';}catch(e){prompt('Copia tu lista:',t);}setTimeout(()=>b.textContent='Copiar mi lista',1600);}
+});
+}
+</script>
+</body>
+</html>

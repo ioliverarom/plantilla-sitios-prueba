@@ -601,7 +601,7 @@ ErrorDocument 404 /404.html
 Options -Indexes
 
 # Bloquear archivos internos del repositorio y del generador
-RedirectMatch 404 ^/(\\.git|_fuente|_agente|README\\.md|\\.gitignore)(/|$)
+RedirectMatch 404 ^/(\\.git|_fuente|_agente|_mapa|README\\.md|\\.gitignore)(/|$)
 
 <IfModule mod_expires.c>
   ExpiresActive On
