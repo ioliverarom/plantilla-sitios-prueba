@@ -58,7 +58,12 @@ textarea{width:100%;font:15px/1.5 system-ui,sans-serif;border:1px solid var(--li
 .lista{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.08);padding:12px 20px}
 .lista .w{max-width:1040px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .lista .txt{flex:1;font-size:15px}
-.lista pre{display:none}
+.panel{border-bottom:1px solid var(--line);margin:-12px -20px 12px;padding:14px 20px;max-height:50vh;overflow:auto;background:#FAFBFC}
+.w2{max-width:1040px;margin:0 auto}
+#items{margin:0;padding-left:22px}
+#items li{margin:6px 0}
+#items button{min-height:28px;padding:0 8px;font-size:13px;margin-left:8px;color:#9B2C1F}
+#todo{min-height:140px;margin-top:6px}
 .nota{font-size:14px;color:var(--soft)}
 .vacia{color:var(--soft)}
 @media(max-width:720px){.como,.rejilla{grid-template-columns:minmax(0,1fr)}}
@@ -80,8 +85,11 @@ textarea{width:100%;font:15px/1.5 system-ui,sans-serif;border:1px solid var(--li
   <nav class="saltos" id="saltos" aria-label="Grupos de zonas"></nav>
   <div id="grupos"></div>
 </main>
-<div class="lista" role="region" aria-label="Tu lista de cambios"><div class="w">
+<div class="lista" role="region" aria-label="Tu lista de cambios">
+<div class="panel" id="panel" hidden><div class="w2"><ol id="items"></ol><p class="nota" id="copiado" hidden>Si no se copió solo, selecciona este texto y cópialo:</p><textarea id="todo" readonly hidden></textarea></div></div>
+<div class="w">
   <span class="txt" id="ltxt"></span>
+  <button type="button" id="verlista">Ver lista</button>
   <button type="button" id="limpiar">Vaciar</button>
   <button type="button" class="prim" id="copiar">Copiar mi lista</button>
 </div></div>
@@ -125,7 +133,18 @@ function mensaje(){
 }
 function pintarLista(){
   document.getElementById('ltxt').innerHTML=lista.length?`<b>${lista.length} cambio${lista.length>1?'s':''} en tu lista:</b> ${lista.map(x=>esc(x.codigo)).join(', ')}`:'<span class="vacia">Tu lista de cambios está vacía.</span>';
-  document.getElementById('copiar').disabled=!lista.length;document.getElementById('limpiar').disabled=!lista.length;
+  document.getElementById('items').innerHTML=lista.map((x,i)=>`<li><b>${esc(x.codigo)} · ${esc(x.nombre)}:</b> ${esc(x.texto)}<button type="button" data-quitar="${i}" aria-label="Quitar este cambio">Quitar</button></li>`).join('')||'<li class="vacia">Aún no agregas cambios.</li>';
+}
+function pendientesSinAgregar(){
+  // Lo escrito en un cuadro que aún no se agregó también cuenta
+  document.querySelectorAll('.editor textarea').forEach(ta=>{const t=ta.value.trim();if(t){const c=ta.id.slice(2);lista.push({codigo:c,nombre:zona(c).nombre,texto:t});ta.value='';}});
+  guardar();pintarLista();
+}
+async function copiar(t){
+  try{await navigator.clipboard.writeText(t);return true;}catch(e){}
+  const ta=document.getElementById('todo');ta.hidden=false;ta.value=t;ta.select();
+  try{if(document.execCommand('copy'))return true;}catch(e){}
+  return false;
 }
 pintarLista();
 const zona=c=>D.zonas.find(z=>z.codigo===c);
@@ -136,8 +155,10 @@ document.addEventListener('click',async ev=>{
   if(b.dataset.abrir){const ed=b.nextElementSibling;ed.hidden=!ed.hidden;b.textContent=ed.hidden?'Pedir un cambio':'Cerrar';if(!ed.hidden)ed.querySelector('textarea').focus();}
   if(b.dataset.ej){const ta=document.getElementById('t-'+b.dataset.ej);ta.value=b.textContent;ta.focus();}
   if(b.dataset.agregar){const c=b.dataset.agregar,ta=document.getElementById('t-'+c),t=ta.value.trim();if(!t){ta.focus();return;}lista.push({codigo:c,nombre:zona(c).nombre,texto:t});guardar();pintarLista();ta.value='';b.textContent='Agregado ✓';setTimeout(()=>b.textContent='Agregar a mi lista',1400);}
-  if(b.id==='limpiar'){lista=[];guardar();pintarLista();}
-  if(b.id==='copiar'){const t=mensaje();try{await navigator.clipboard.writeText(t);b.textContent='Copiada ✓';}catch(e){prompt('Copia tu lista:',t);}setTimeout(()=>b.textContent='Copiar mi lista',1600);}
+  if(b.dataset.quitar!==undefined){lista.splice(+b.dataset.quitar,1);guardar();pintarLista();}
+  if(b.id==='verlista'){const p=document.getElementById('panel');p.hidden=!p.hidden;b.textContent=p.hidden?'Ver lista':'Ocultar lista';}
+  if(b.id==='limpiar'){lista=[];guardar();pintarLista();document.getElementById('todo').hidden=true;document.getElementById('copiado').hidden=true;}
+  if(b.id==='copiar'){pendientesSinAgregar();if(!lista.length)return;const t=mensaje();const ok=await copiar(t);const p=document.getElementById('panel');p.hidden=false;document.getElementById('verlista').textContent='Ocultar lista';const ta=document.getElementById('todo');ta.value=t;ta.hidden=ok;document.getElementById('copiado').hidden=ok;if(!ok)ta.select();b.textContent=ok?`Copiada ✓ (${lista.length})`:'Cópiala abajo';setTimeout(()=>b.textContent='Copiar mi lista',2200);}
 });
 }
 </script>
